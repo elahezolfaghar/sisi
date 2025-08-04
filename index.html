@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeinab & Mohammad</title>
+    <link href="https://cdn.fontcdn.ir/Font/Persian/Estedad/Estedad.css" rel="stylesheet" type="text/css" />
+    <style>
+        /* ریسپانسیو سازی کامل */
+        body {
+            background-color: #fff;
+            color: #d9005f;
+            font-family: Arial, Helvetica, 'Vazir', sans-serif; /* اضافه کردن Vazir به‌عنوان fallback */
+            text-align: center;
+            background-image: url('IMG_5889.JPG');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            backdrop-filter: blur(9px);
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        .title-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 30px 40px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.5); /* پس‌زمینه قوی‌تر برای خوانایی */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* بهبود خوانایی */
+        }
+
+        .subtitle {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.5rem;
+            color: #ffebee;
+            font-family: 'Estedad', 'Vazir', sans-serif; /* اضافه کردن Vazir */
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .btn, .close-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            background-color: #ff6699;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover, .close-btn:hover {
+            background-color: #ff3366;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.8); /* پس‌زمینه برای خوانایی متن */
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(246, 241, 241, 0.95);
+            background-image: url('photo_2025-06-08_02-58-45.jpg');
+            backdrop-filter: blur(9px);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: black;
+            z-index: 10;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .modal h2, .modal h3, .modal h4, .modal p {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* بهبود خوانایی متن */
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: rgb(217, 14, 24);
+        }
+
+        .modal h3 {
+            color: #bb1818;
+        }
+
+        .modal h4 {
+            color: #a21515;
+        }
+
+        .slider {
+            position: relative;
+            max-width: 600px;
+            width: 100%;
+            margin: 50px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease-in-out;
+            flex-wrap: nowrap;
+        }
+
+        .slides img {
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 22px;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.3);
+            transform: translateY(-50%);
+            z-index: 11;
+        }
+
+        .next {
+            right: 10px;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev {
+            left: 10px;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .fade {
+            animation-name: fade;
+            animation-duration: 1s;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4 }
+            to { opacity: 1 }
+        }
+
+        p {
+            font-family: 'Playfair Display', 'Estedad', 'Vazir', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            padding: 0 10px;
+        }
+
+        /* Media Queries برای ریسپانسیو کردن */
+        @media screen and (max-width: 768px) {
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .title-container {
+                top: 10%;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 10px;
+                max-width: 90%;
+            }
+
+            .slides {
+                height: auto;
+            }
+
+            .slides img {
+                height: 250px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .modal {
+                padding: 15px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .title {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .btn, .close-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .slides img {
+                height: 200px;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+
+        @media screen and (max-width: 768px) and (orientation: landscape) {
+            .title-container {
+                top: 20%;
+            }
+
+            .slides img {
+                height: 200px;
+            }
+
+            .modal {
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- موزیک -->
+    <audio id="myAudio" loop>
+        <source src="Amir Tataloo Ba to 320 [ApMusic.ir].mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- صفحه‌ی اصلی -->
+    <div class="title-container">
+        <div class="overlay">
+            <div class="title">
+                The First Dance of Forever
+                <span class="subtitle">...آغازِ با هم تا همیشه</span>
+                <span>07/03/04</span>
+            </div>
+            <br>
+            <div class="btn" onclick="openModal()">بیشتر ببین</div>
+        </div>
+    </div>
+
+    <!-- مودال -->
+    <div class="modal" id="modal">
+        <div class="container">
+            <h2>Our Timeless Day</h2>
+            <h3>These frames remember what hearts dared to promise.</h3>
+            <h4>09.05&11.05</h4>
+            <p>محمد جان و زینب عزیزم تولدتون مبارک 
+                امیدوارم امسال پر باشه از عشق‌های بی‌دلیل، خوابای بدون زنگ، و سفرهایی که تهش کلی عکس خفن دارین 📸💛
+                و مهم‌تر از همه، کلی لحظه‌ی «نگاه کن! این دقیقاً همون چیزیه که آرزو کرده بودیم» ✨
+                با آرزوی خوشبختی بی‌پایان برای جفت‌تون
+            </p>
+
+            <!-- اسلایدر -->
+            <div class="slider">
+                <div class="slides" id="slides">
+                    <img src="photo_2025-06-06_04-28-13.jpg" alt="عکس ۱">
+                    <img src="photo_2025-06-06_04-39-43.jpg" alt="عکس ۲">
+                    <img src="photo_2025-06-06_04-39-46.jpg" alt="عکس ۳">
+                    <img src="photo_2025-06-06_04-39-51.jpg" alt="عکس ۴">
+                    <img src="photo_2025-06-06_04-39-53.jpg" alt="عکس ۵">
+                    <img src="photo_2025-06-06_04-39-55.jpg" alt="عکس ۶">
+                    <img src="photo_2025-06-06_04-39-58.jpg" alt="عکس ۷">
+                    <img src="photo_2025-06-08_02-14-14.jpg">
+                    <img src="photo_5803291606730787070_w.jpg">
+                    <img src="photo_5913460790638266236_y.jpg">
+                    <img src="photo_5913460790638266272_y.jpg">
+                    <img src="photo_5913460790638266215_y.jpg">
+                    <img src="photo_5913460790638266218_y.jpg">
+                    <img src="photo_5913460790638266224_y.jpg">
+                    <img src="photo_5913460790638266229_y.jpg">
+                </div>
+                <a class="prev" onclick="moveSlide(-1)">❮</a>
+                <a class="next" onclick="moveSlide(1)">❯</a>
+            </div>
+
+            <!-- دکمه بستن -->
+            <button class="close-btn" onclick="closeModal()">برگشت</button>
+        </div>
+    </div>
+
+    <!-- اسکریپت -->
+    <script>
+        document.addEventListener('click', () => {
+            const music = document.getElementById('myAudio');
+            music.volume = 0.3;
+            music.play().catch(error => {
+                console.error('Error playing audio:', error);
+            });
+        }, { once: true });
+
+        function openModal() {
+            const modal = document.getElementById("modal");
+            if (modal) {
+                modal.style.display = "flex";
+                updateSlide();
+            } else {
+                console.error('Modal element not found');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("modal");
+            if (modal) {
+                modal.style.display = "none";
+            } else {
+                console.error('Modal element not found');
+            }
+        }
+
+        let currentIndex = 0;
+
+        function moveSlide(direction) {
+            const slides = document.getElementById("slides");
+            if (!slides || !slides.children.length) {
+                console.error('Slides element or children not found');
+                return;
+            }
+
+            const totalSlides = slides.children.length;
+            currentIndex += direction;
+
+            if (currentIndex < 0) currentIndex = totalSlides - 1;
+            if (currentIndex >= totalSlides) currentIndex = 0;
+
+            updateSlide();
+        }
+
+        function updateSlide() {
+            const slides = document.getElementById("slides");
+            if (!slides || !slides.children.length) {
+                console.error('Slides element or children not found');
+                return;
+            }
+
+            const slideWidth = slides.children[0].getBoundingClientRect().width || slides.children[0].clientWidth;
+            slides.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+
+        setInterval(() => {
+            const modal = document.getElementById("modal");
+            if (modal && modal.style.display === "flex") {
+                moveSlide(1);
+            }
+        }, 5000);
+
+        window.addEventListener('load', () => {
+            updateSlide();
+        });
+    </script>
+</body>
+</html>
